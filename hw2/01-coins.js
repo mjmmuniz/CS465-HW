@@ -22,6 +22,7 @@ const calculateChange = function calcChange(amount) {
     // get and add single/multi results into array
     result.push(getResult(dollar), getResult(quarter), getResult(dime), getResult(nickel), getResult(penny));
 
+    /*
     // empty output statement
     let answer = "";
 
@@ -50,6 +51,22 @@ const calculateChange = function calcChange(amount) {
             }
         }
     }
+    */
+    
+    let answer = amounts.reduce((acc, count, i) => {
+        const word = result[i] === 1 
+            ? single[i] 
+            : result[i] === 2
+                ? multi[i]
+                : null;
+
+        if (!word) {
+            return acc;
+        }
+
+        return acc === '' ? `${count} ${word}` : `${acc}, ${count} ${word}`;
+
+    }, '');
 
     // add original amount to output statement then return
     answer = `$${amount} ==> ${answer}`;
